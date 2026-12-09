@@ -61,13 +61,12 @@ h2{font:400 clamp(2.2rem,5.4vw,4.6rem)/1 var(--dis);letter-spacing:-.02em;margin
 /* ===== cabecera fija (al bajar) ===== */
 .fija{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(241,238,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea);transform:translateY(-102%);transition:transform .45s var(--ease)}
 .fija.ver{transform:none}
-.fija .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}
-.fija .n{font:400 1.35rem var(--dis);text-transform:lowercase;letter-spacing:-.01em}
-.fija .d{justify-self:end;font:400 .95rem var(--dis);letter-spacing:.06em;text-transform:uppercase}
-.fija nav{display:flex;gap:28px}
-.fija nav a{font:400 .95rem var(--dis);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-.fija nav a:hover{opacity:1}
-@media (max-width:800px){.fija nav{display:none}.fija .in{grid-template-columns:1fr auto}}
+.fija .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;padding-top:env(safe-area-inset-top)}
+.fija .in>*{display:flex;align-items:center;padding:14px 0}
+.fija .n{justify-content:center;padding:10px clamp(16px,3vw,40px);border-left:1px solid var(--linea);border-right:1px solid var(--linea);font:400 1.35rem var(--dis);text-transform:lowercase;letter-spacing:-.01em;white-space:nowrap}
+.fija .i,.fija .d{font:400 .82rem var(--dis);letter-spacing:.08em;text-transform:uppercase}
+.fija .d{justify-content:flex-end}
+@media (max-width:420px){.fija .i,.fija .d{font-size:.7rem}.fija .n{font-size:1.15rem;padding:10px 12px}}
 
 /* ===== secciones con retícula ===== */
 .sec{border-top:1px solid var(--linea)}
@@ -75,7 +74,7 @@ h2{font:400 clamp(2.2rem,5.4vw,4.6rem)/1 var(--dis);letter-spacing:-.02em;margin
 .cab-sec>*{padding:22px 0}
 .cab-sec .n{font-size:1.05rem}
 .cab-sec .t{border-left:1px solid var(--linea);padding-left:var(--g)}
-@media (max-width:700px){.cab-sec{grid-template-columns:1fr}.cab-sec .t{border-left:0;padding-left:0;padding-top:0}}
+@media (max-width:700px){.cab-sec{grid-template-columns:1fr;text-align:center}.cab-sec .t{border-left:0;padding-left:0;padding-top:0}}
 .cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
 .cuerpo>.d{border-left:1px solid var(--linea);padding:clamp(32px,5vw,64px) 0 clamp(48px,7vw,96px) var(--g)}
 .cuerpo>.i{padding-top:clamp(32px,5vw,64px)}
@@ -87,7 +86,7 @@ h2{font:400 clamp(2.2rem,5.4vw,4.6rem)/1 var(--dis);letter-spacing:-.02em;margin
 .par img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .par figure:first-child img{aspect-ratio:5/4}
 figcaption{margin-top:10px;font-size:.95rem;color:var(--gris)}
-@media (max-width:700px){.par{grid-template-columns:1fr}}
+@media (max-width:700px){.par{grid-template-columns:1fr}.lema,.prosa{margin-left:auto;margin-right:auto;text-align:center}figcaption{text-align:center}}
 .cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--linea)}
 .cifras div{padding:18px 16px 0 0}
 .cifras div+div{border-left:1px solid var(--linea);padding-left:16px}
@@ -95,27 +94,29 @@ figcaption{margin-top:10px;font-size:.95rem;color:var(--gris)}
 .cifras span{font-size:.95rem;color:var(--gris)}
 @media (max-width:700px){.cifras{grid-template-columns:1fr 1fr}.cifras div:nth-child(3){border-left:0;padding-left:0}.cifras div:nth-child(n+3){border-top:1px solid var(--linea);margin-top:18px}}
 
-/* habitaciones: lista editorial */
-.lista{list-style:none;margin:0;padding:0}
-.fila{display:grid;grid-template-columns:48px minmax(0,2.6fr) minmax(0,1.1fr) minmax(0,1fr) auto;gap:16px;align-items:baseline;width:100%;text-align:left;padding:22px 0;border-bottom:1px solid var(--linea);position:relative;transition:padding .45s var(--ease)}
-.fila .num{font-size:.95rem;color:var(--gris)}
-.fila .nom{font:400 clamp(1.5rem,3vw,2.4rem)/1.05 var(--dis);letter-spacing:-.01em}
-.fila .det{color:var(--gris);font-size:1rem}
-.fila .pre{font-size:1rem}
-.fila .ir{font:400 .85rem var(--dis);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px}
-.fila .ver{display:none}
-@media (hover:hover) and (min-width:901px){
-  .fila:hover{padding-left:14px}
-  .fila .ver{display:block;position:absolute;right:120px;top:50%;width:240px;aspect-ratio:4/5;object-fit:cover;transform:translateY(-50%) scale(.92) rotate(-2deg);opacity:0;pointer-events:none;transition:opacity .35s,transform .5s var(--ease);z-index:3;box-shadow:0 30px 60px -30px #0007}
-  .fila:hover .ver{opacity:1;transform:translateY(-50%) scale(1) rotate(-2deg)}
+/* habitaciones: fichas claras */
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,64px) var(--g)}
+.ficha{display:flex;flex-direction:column}
+.ficha .foto{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ficha .cab{display:flex;align-items:baseline;gap:12px;padding:18px 0 14px}
+.ficha .num{font-size:.95rem;color:var(--gris)}
+.ficha h3{margin:0;font:400 clamp(1.5rem,2.4vw,2rem)/1.1 var(--dis);letter-spacing:-.01em}
+.ficha dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.ficha dl div{padding:12px 0}
+.ficha dl div+div{border-left:1px solid var(--linea);padding-left:14px}
+.ficha dt{font:500 .68rem var(--san);letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-bottom:4px}
+.ficha dd{margin:0;font-size:1.05rem}
+.ficha dd b{font:400 1.35rem var(--dis)}
+.ficha .ir{margin-top:16px;align-self:stretch;text-align:center;padding:14px;border:1px solid var(--tinta);font:400 .85rem var(--dis);letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s}
+.ficha .ir:hover{background:var(--tinta);color:var(--papel)}
+.condic{margin:0 0 clamp(32px,4vw,48px);padding:16px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);display:flex;flex-wrap:wrap;gap:6px 28px;font-size:.98rem;color:var(--gris)}
+.condic .med{margin-right:.5em;color:var(--tinta)}
+@media (max-width:700px){
+  .lista{grid-template-columns:1fr}
+  .ficha .cab{justify-content:center}
+  .ficha dl div{text-align:center}.ficha dl div+div{padding-left:0}
+  .condic{flex-direction:column;align-items:center;text-align:center}
 }
-@media (max-width:900px){
-  .fila{grid-template-columns:36px minmax(0,1fr) auto;row-gap:4px}
-  .fila .det,.fila .pre{grid-column:2}
-  .fila .ir{grid-column:3;grid-row:1}
-  .fila .mov{grid-column:1/-1;margin-top:12px;width:100%;aspect-ratio:16/10;object-fit:cover}
-}
-@media (min-width:901px){.fila .mov{display:none}}
 
 /* imagen a sangre */
 .sangre{position:relative;height:clamp(420px,80vh,860px);overflow:hidden}
@@ -182,8 +183,8 @@ dialog[open]{animation:entra .5s var(--ease)}
 </head>
 <body>
 <header class="fija" id="fija"><div class="in pad">
+  <a class="i" href="#casa"><span class="med"></span>La casa</a>
   <a class="n" href="#">{{ n.nombre }}</a>
-  <nav aria-label="Secciones"><a href="#casa">La casa</a><a href="#habitaciones">Habitaciones</a><a href="#invierno">Invierno</a><a href="#info">Información</a></nav>
   <button class="d" data-abrir><span class="med"></span>{{ t.reservar }}</button>
 </div></header>
 
@@ -237,17 +238,19 @@ dialog[open]{animation:entra .5s var(--ease)}
     <div class="i it" style="color:var(--gris)">Desayuno<br>incluido</div>
     <div class="d">
       <p class="prosa rv" style="margin:0 0 24px">{{ t.hab_intro }}</p>
-      <ul class="lista" style="border-top:1px solid var(--linea)">
+      <div class="condic rv"><span><i class="med"></i>Precio por noche y habitación</span><span><i class="med"></i>Desayuno e IVA incluidos</span><span><i class="med"></i>Mínimo 2 noches en fin de semana</span></div>
+      <ul class="lista">
         {% for h in n.habitaciones %}{% set th = t.hab[h.id] %}
-        <li><button class="fila" type="button" data-hab="{{ h.id }}">
-          <span class="num it">0{{ loop.index }}</span>
-          <span class="nom">{{ th.nombre }}</span>
-          <span class="det it">{{ h.personas }} {{ t.personas_txt }} · {{ h.m2 }} m²</span>
-          <span class="pre">{{ t.desde }} {{ h.precio }} € / {{ t.noche }}</span>
-          <span class="ir">Consultar</span>
-          {{ foto(h.img, th.nombre, "240px", false, "ver") }}
-          {{ foto(h.img, th.nombre, "100vw", false, "mov") }}
-        </button></li>
+        <li class="ficha rv">
+          {{ foto(h.img, th.nombre, "(max-width:700px) 100vw, 36vw", false, "foto") }}
+          <div class="cab"><span class="num it">0{{ loop.index }}</span><h3>{{ th.nombre }}</h3></div>
+          <dl>
+            <div><dt>Personas</dt><dd>{{ h.personas }}</dd></div>
+            <div><dt>Tamaño</dt><dd>{{ h.m2 }} m²</dd></div>
+            <div><dt>Noche</dt><dd>desde <b>{{ h.precio }} €</b></dd></div>
+          </dl>
+          <button class="ir" type="button" data-hab="{{ h.id }}">Consultar disponibilidad</button>
+        </li>
         {% endfor %}
       </ul>
     </div>
