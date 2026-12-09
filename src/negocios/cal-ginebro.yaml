@@ -90,6 +90,8 @@ estilos_demo:
       esquema: light
       textura: false
 video: {nombre: valle-nieve, estacion: invierno}
+geo: {lugar: "Das, Cerdanya · Catalunya", coord: "42°22'N 1°51'E", altitud: "1.220 m", lat: 42.383, lon: 1.861, subtitulo: "Pirineo · Cerdanya"}
+versiones: [editorial]   # variantes extra solo en castellano: ejemplo/<slug>/<plantilla>/
 img:
   portada: paisaje
   invierno: invierno

@@ -65,6 +65,12 @@ def main():
                 rutas=rutas_n, anyo=date.today().year, img=prof + "img/", grandes=grandes,
                 credito_url=("../../../" if l != "es" else "../../") + ruta_idioma(l))
             hechos.append(escribir(base + ruta_idioma(l), html))
+        # Versiones alternativas completas (solo castellano): ejemplo/<slug>/<plantilla>/
+        for pl in n.get("versiones") or []:
+            html = env.get_template(pl + ".html.j2").render(
+                e=n["estilo"], n=n, t=n["textos"]["es"], idiomas=["es"], rutas={"es": "./"},
+                anyo=date.today().year, img="../img/", grandes=grandes, credito_url="../../../")
+            hechos.append(escribir(f"ejemplo/{n['slug']}/{pl}/", html))
         # Variantes de estilo para elegir (solo castellano): ejemplo/<slug>/estilos/<clave>/
         for k, v in (n.get("estilos_demo") or {}).items():
             nv = {**n, "colores": v["colores"]}
